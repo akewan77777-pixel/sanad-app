@@ -164,6 +164,10 @@
     {n:'مشاهدة تسجيل العرض والطلب', m:'الاقتصاد · بكرة', late:false, done:false},
     {n:'تلخيص مكونات الحاسب', m:'الحاسب الآلي · خلصت', late:false, done:true},
   ];
+  var EXTRA = [];
+  try { EXTRA = JSON.parse(localStorage.getItem('sanad.tasks') || '[]'); } catch(e){}
+  EXTRA.forEach(function(t){ T.unshift(t); });
+
   var list = document.getElementById('list');
   var filter = 'all';
 
@@ -196,6 +200,18 @@
     var late = T.filter(function(t){ return t.late && !t.done; }).length;
     document.getElementById('sub').textContent = left + ' مهام مفتوحة' + (late ? ' · ' + late + ' متأخرة' : '');
   }
+  document.getElementById('add').addEventListener('click', function(){
+    var v = prompt('اسم المهمة؟');
+    if (!v || !v.trim()) return;
+    var t = {n:v.trim(), m:'مضاف منك · النهاردة', late:false, done:false};
+    T.unshift(t);
+    var mine = [];
+    try { mine = JSON.parse(localStorage.getItem('sanad.tasks') || '[]'); } catch(e){}
+    mine.unshift(t);
+    try { localStorage.setItem('sanad.tasks', JSON.stringify(mine)); } catch(e){}
+    render(); count();
+  });
+
   document.querySelectorAll('.chip').forEach(function(c){
     c.addEventListener('click', function(){
       document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
