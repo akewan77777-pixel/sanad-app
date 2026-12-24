@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الحساب · سند</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F8F1E1; --ink:#2A2118; --sub:#6E5C48; --mute:#9A8770;
+    --surface:linear-gradient(158deg,#FFFCF3 0%,#FAF6EB 60%,#F6EFE1 100%);
+    --border:rgba(42,33,24,.09); --line:rgba(80,60,35,.12);
+    --fill:#2A2118; --fill-ink:#FBF6EC; --fill-sub:rgba(251,246,236,.72);
+    --tile:#17120C; --tile-ink:#F3E9D8; --soft-line:rgba(251,246,236,.42);
+    --accent:#8A6A4F; --shadow:0 12px 26px rgba(42,33,24,.16);
+    --chip:rgba(128,110,90,.10); --ok:#2E7D4F; --bad:#A3402F;
+  }
+  html[data-mode="dark"]{
+    --bg:#15141A; --ink:#F4F0FA; --sub:#C3BAD6; --mute:#9E94B6;
+    --surface:rgba(29,28,44,.72);
+    --border:rgba(236,229,247,.10); --line:rgba(236,229,247,.10);
+    --fill:#2E2A4E; --fill-ink:#F4F0FA; --fill-sub:rgba(244,240,250,.70);
+    --tile:#1B1A2B; --tile-ink:#E4DBF3; --soft-line:rgba(244,240,250,.40);
+    --accent:#ECE5F7; --shadow:0 12px 30px rgba(0,0,0,.42);
+    --chip:rgba(236,229,247,.10); --ok:#8FD3A8; --bad:#F0A08C;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Noto Kufi Arabic','Noto Sans Arabic',system-ui,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;
+    transition:background-color .45s ease,color .45s ease}
+  html[data-mode="dark"] body{background:
+    radial-gradient(120% 70% at 50% 0%,#A795BB 0%,#4C4686 34%,#15141A 72%)}
+  html[data-mode="light"] body{background:
+    linear-gradient(180deg,#F8F1E1 0%,#EFE6D5 52%,#DACDBA 100%)}
+  a{color:inherit;text-decoration:none}
+  .top{display:flex;align-items:center;gap:10px;padding:18px 16px 10px}
+  .back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    background:transparent;color:var(--ink);display:grid;place-items:center;flex:none;
+    transition:background-color .45s,border-color .45s,color .45s}
+  .back svg{width:18px;height:18px}
+  h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}
+  .sub{font-size:11.5px;color:var(--sub);margin-top:3px}
+  .grow{flex:1}
+  .mbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:var(--chip);color:var(--ink);display:grid;place-items:center;flex:none;
+    transition:background-color .45s,color .45s,border-color .45s}
+  .mbtn svg{width:18px;height:18px}
+  .body{padding:4px 14px 116px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;
+    box-shadow:var(--shadow);padding:16px;transition:background .45s,border-color .45s}
+  .nav{position:fixed;inset-inline:14px;bottom:14px;height:62px;border-radius:22px;
+    background:var(--fill);box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:space-around;z-index:5}
+  .nav a.item{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    color:var(--fill-sub);transition:background-color .3s,color .3s}
+  .nav a.item svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+  .nav a.item.on{color:var(--fill-ink);background:rgba(251,246,236,.14);
+    border:1px solid var(--soft-line)}
+  html[data-mode="dark"] .nav a.item.on{background:rgba(236,229,247,.14);
+    border-color:rgba(236,229,247,.20)}
+  .row{display:flex;align-items:center;gap:12px;padding:19px 16px;border-radius:24px;
+    background:var(--fill);box-shadow:var(--shadow);
+    transition:background-color .45s,box-shadow .45s}
+  .tile{width:52px;height:52px;flex:none;border-radius:16px;background:var(--tile);
+    display:grid;place-items:center;color:var(--tile-ink)}
+  .tile svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round}
+  .row .txt{flex:1;min-width:0}
+  .row .name{font-size:15.5px;font-weight:700;color:var(--fill-ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .meta{font-size:11px;color:var(--fill-sub);margin-top:5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{flex:none;height:38px;padding:0 17px;border-radius:19px;background:transparent;
+    color:var(--fill-ink);border:1px solid var(--soft-line);font-family:inherit;
+    font-size:12.5px;font-weight:600;display:grid;place-items:center}
+  .list{display:flex;flex-direction:column;gap:14px}
+
+  .prof{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px;
+    background:var(--fill);box-shadow:var(--shadow);margin-bottom:16px}
+  .ava{width:56px;height:56px;flex:none;border-radius:50%;background:rgba(251,246,236,.14);
+    display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--fill-ink)}
+  html[data-mode="dark"] .ava{background:rgba(236,229,247,.14)}
+  .prof .n{font-size:16px;font-weight:700;color:var(--fill-ink)}
+  .prof .m{font-size:11.5px;color:var(--fill-sub);margin-top:4px;direction:ltr;text-align:start}
+  .stats{display:flex;gap:10px;margin-bottom:16px}
+  .stat{flex:1;padding:14px 8px;border-radius:18px;background:var(--surface);
+    border:1px solid var(--border);text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:17px;font-weight:700}
+  .stat span{font-size:10.5px;color:var(--sub)}
+  .grp{border-radius:22px;background:var(--surface);border:1px solid var(--border);
+    box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+  .it{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--border)}
+  .it:last-child{border-bottom:0}
+  .it .ic{width:34px;height:34px;flex:none;border-radius:11px;background:var(--chip);
+    display:grid;place-items:center;color:var(--accent)}
+  html[data-mode="dark"] .it .ic{color:#E4DBF3}
+  .it .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+  .it .t{flex:1;font-size:13.5px;font-weight:600}
+  .it .v{font-size:11.5px;color:var(--sub)}
+  .sw{width:46px;height:27px;border-radius:14px;background:var(--chip);position:relative;
+    border:0;flex:none;transition:background .25s}
+  .sw i{position:absolute;top:3px;inset-inline-start:3px;width:21px;height:21px;border-radius:50%;
+    background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:inset-inline-start .22s}
+  .sw.on{background:var(--fill)}
+  .sw.on i{inset-inline-start:22px;background:var(--fill-ink)}
+  .danger{width:100%;height:48px;border-radius:16px;border:1px solid rgba(163,64,47,.35);
+    background:transparent;color:var(--bad);font-family:inherit;font-size:13px;font-weight:700}
+  .note{font-size:11px;color:var(--mute);text-align:center;line-height:1.7;margin:12px 6px 0}
+</style>
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="./index.html" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>
+    <div><h1>الحساب</h1><div class="sub">الفصل الأول · طالب</div></div>
+    <div class="grow"></div>
+    
+<button class="mbtn" id="modeBtn" type="button" aria-label="المظهر">
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.9 6.9 0 0 0 11.1 11.1z"/></svg>
+</button>
+  </header>
+  <main class="body">
+
+<div class="prof">
+  <div class="ava" id="ava">س</div>
+  <div><div class="n" id="nm">طالب</div><div class="m" id="em">—</div></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>٧</b><span>مواد</span></div>
+  <div class="stat"><b>٦٣</b><span>محاضرة</span></div>
+  <div class="stat"><b>٨٥٪</b><span>إنجاز</span></div>
+</div>
+
+<div class="grp">
+  <div class="it"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2"/></svg></div>
+    <div class="t">المظهر</div><div class="v" id="modeVal">فاتح</div>
+    <button class="sw" id="swMode" type="button" aria-label="المظهر"><i></i></button></div>
+  <div class="it"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.4 5.5 1.4 5.5H4.6S6 13.5 6 9.5z"/><path d="M10 18.4a2.2 2.2 0 0 0 4 0"/></svg></div>
+    <div class="t">الإشعارات</div>
+    <button class="sw" id="swNot" type="button" aria-label="الإشعارات"><i></i></button></div>
+  <div class="it"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M3.6 12h16.8M12 3.6c2.4 2.4 3.6 5.2 3.6 8.4S14.4 18 12 20.4C9.6 18 8.4 15.2 8.4 12S9.6 6 12 3.6z"/></svg></div>
+    <div class="t">اللغة</div><div class="v">العربية</div></div>
+  <div class="it"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.6l7 2.8v5.2c0 4.2-2.8 7.6-7 8.8-4.2-1.2-7-4.6-7-8.8V6.4z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></div>
+    <div class="t">الفصل الدراسي</div><div class="v">الفصل الأول</div></div>
+</div>
+
+<button class="danger" id="del" type="button">حذف الحساب من الجهاز</button>
+<p class="note">بياناتك محفوظة على الجهاز بس. حذف الحساب بيمسح الاسم والإيميل من المتصفح.</p>
+
+  </main>
+  <nav class="nav"><a class="item on" href="./index.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M4 10.4 12 4l8 6.4"/><path d="M6 9.6V20h12V9.6"/></svg></a><a class="item" href="./tasks.html" aria-label="المهام"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8.3 12.2l2.6 2.6 4.8-5"/></svg></a><a class="item" href="./schedule.html" aria-label="الجدول"><svg viewBox="0 0 24 24"><rect x="4" y="5.6" width="16" height="14.4" rx="3"/><path d="M4 10h16M8.6 3.6v3.4M15.4 3.6v3.4"/></svg></a><a class="item" href="./subjects.html" aria-label="المواد"><svg viewBox="0 0 24 24"><path d="M5 5.4c3.2-.9 5.6-.9 7 0 1.4-.9 3.8-.9 7 0v13c-3.2-.9-5.6-.9-7 0-1.4-.9-3.8-.9-7 0z"/><path d="M12 5.6v12.8"/></svg></a></nav>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var m = q.get('mode') === 'dark' ? 'dark' : (localStorage.getItem('sanad.mode') || 'light');
+  document.documentElement.setAttribute('data-mode', m);
+  function paint(){
+    var d = document.documentElement.getAttribute('data-mode') === 'dark';
+    var s = document.querySelector('#modeBtn .sun'), mo = document.querySelector('#modeBtn .moon');
+    if (s) s.style.display = d ? 'none' : 'block';
+    if (mo) mo.style.display = d ? 'block' : 'none';
+  }
+  paint();
+  var b = document.getElementById('modeBtn');
+  if (b) b.addEventListener('click', function(){
+    var d = document.documentElement.getAttribute('data-mode') === 'dark';
+    document.documentElement.setAttribute('data-mode', d ? 'light' : 'dark');
+    try { localStorage.setItem('sanad.mode', d ? 'light' : 'dark'); } catch(e){}
+    paint();
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var a = {};
+  try { a = JSON.parse(localStorage.getItem('sanad.account') || '{}'); } catch(e){}
+  var name = a.name || 'طالب';
+  var id = a.id || '—';
+  document.getElementById('ava').textContent = name.trim().charAt(0) || 'س';
+  document.getElementById('nm').textContent = name;
+  document.getElementById('em').textContent = id;
+  document.getElementById('em').style.direction = id.indexOf('@') > -1 ? 'ltr' : 'rtl';
+  document.getElementById('em').style.textAlign = id.indexOf('@') > -1 ? 'start' : 'end';
+
+  var dark = document.documentElement.getAttribute('data-mode') === 'dark';
+  var swMode = document.getElementById('swMode');
+  swMode.classList.toggle('on', dark);
+  document.getElementById('modeVal').textContent = dark ? 'غامق' : 'فاتح';
+  swMode.addEventListener('click', function(){
+    document.getElementById('modeBtn').click();
+    var d = document.documentElement.getAttribute('data-mode') === 'dark';
+    swMode.classList.toggle('on', d);
+    document.getElementById('modeVal').textContent = d ? 'غامق' : 'فاتح';
+  });
+
+  var swNot = document.getElementById('swNot');
+  var notif = localStorage.getItem('sanad.notify') !== 'off';
+  swNot.classList.toggle('on', notif);
+  swNot.addEventListener('click', function(){
+    notif = !notif;
+    swNot.classList.toggle('on', notif);
+    try { localStorage.setItem('sanad.notify', notif ? 'on' : 'off'); } catch(e){}
+  });
+
+  document.getElementById('del').addEventListener('click', function(){
+    if (!confirm('متأكد إنك عايز تحذف الحساب من الجهاز؟')) return;
+    try { localStorage.removeItem('sanad.account'); } catch(e){}
+    location.href = './sanad-signup.html';
+  });
+})();
+</script>
+
+</body>
+</html>

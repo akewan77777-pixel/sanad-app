@@ -222,10 +222,10 @@ html[data-mode="dark"] .wm{color:#F2EDF9}
   var T = {
     ar: { badName:'اكتب اسمك الأول.', badId:'اكتب رقم موبايل صحيح أو إيميل صحيح.',
           badPw:'كلمة السر ٦ حروف على الأقل.', mismatch:'كلمتين السر مش زي بعض.',
-          done:'تم إنشاء الحساب. جاري تحويلك لصفحة الدخول…' },
+          done:'تم إنشاء الحساب. بنأكد الإيميل…' },
     en: { badName:'Enter your first name.', badId:'Enter a valid phone number or email.',
           badPw:'Password needs at least 6 characters.', mismatch:'The two passwords do not match.',
-          done:'Account created. Taking you to sign in…' }
+          done:'Account created. Verifying your email…' }
   }[lang];
 
   var form = document.getElementById('form');
@@ -276,7 +276,7 @@ html[data-mode="dark"] .wm{color:#F2EDF9}
       localStorage.setItem('sanad.account', JSON.stringify({ name: n, id: id, at: Date.now() }));
     } catch (err) {}
     say(T.done, false);
-    setTimeout(function(){ location.href = './sanad-login.html' + (lang === 'en' ? '?lang=en' : ''); }, 900);
+    setTimeout(function(){ location.href = './sanad-otp.html?email=' + encodeURIComponent(id) + (lang === 'en' ? '&lang=en' : ''); }, 700);
   });
 
   if (qs.get('demo') === 'err') {

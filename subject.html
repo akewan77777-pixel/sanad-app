@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المادة · سند</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F8F1E1; --ink:#2A2118; --sub:#6E5C48; --mute:#9A8770;
+    --surface:linear-gradient(158deg,#FFFCF3 0%,#FAF6EB 60%,#F6EFE1 100%);
+    --border:rgba(42,33,24,.09); --line:rgba(80,60,35,.12);
+    --fill:#2A2118; --fill-ink:#FBF6EC; --fill-sub:rgba(251,246,236,.72);
+    --tile:#17120C; --tile-ink:#F3E9D8; --soft-line:rgba(251,246,236,.42);
+    --accent:#8A6A4F; --shadow:0 12px 26px rgba(42,33,24,.16);
+    --chip:rgba(128,110,90,.10); --ok:#2E7D4F; --bad:#A3402F;
+  }
+  html[data-mode="dark"]{
+    --bg:#15141A; --ink:#F4F0FA; --sub:#C3BAD6; --mute:#9E94B6;
+    --surface:rgba(29,28,44,.72);
+    --border:rgba(236,229,247,.10); --line:rgba(236,229,247,.10);
+    --fill:#2E2A4E; --fill-ink:#F4F0FA; --fill-sub:rgba(244,240,250,.70);
+    --tile:#1B1A2B; --tile-ink:#E4DBF3; --soft-line:rgba(244,240,250,.40);
+    --accent:#ECE5F7; --shadow:0 12px 30px rgba(0,0,0,.42);
+    --chip:rgba(236,229,247,.10); --ok:#8FD3A8; --bad:#F0A08C;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Noto Kufi Arabic','Noto Sans Arabic',system-ui,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;
+    transition:background-color .45s ease,color .45s ease}
+  html[data-mode="dark"] body{background:
+    radial-gradient(120% 70% at 50% 0%,#A795BB 0%,#4C4686 34%,#15141A 72%)}
+  html[data-mode="light"] body{background:
+    linear-gradient(180deg,#F8F1E1 0%,#EFE6D5 52%,#DACDBA 100%)}
+  a{color:inherit;text-decoration:none}
+  .top{display:flex;align-items:center;gap:10px;padding:18px 16px 10px}
+  .back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    background:transparent;color:var(--ink);display:grid;place-items:center;flex:none;
+    transition:background-color .45s,border-color .45s,color .45s}
+  .back svg{width:18px;height:18px}
+  h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}
+  .sub{font-size:11.5px;color:var(--sub);margin-top:3px}
+  .grow{flex:1}
+  .mbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:var(--chip);color:var(--ink);display:grid;place-items:center;flex:none;
+    transition:background-color .45s,color .45s,border-color .45s}
+  .mbtn svg{width:18px;height:18px}
+  .body{padding:4px 14px 116px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;
+    box-shadow:var(--shadow);padding:16px;transition:background .45s,border-color .45s}
+  .nav{position:fixed;inset-inline:14px;bottom:14px;height:62px;border-radius:22px;
+    background:var(--fill);box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:space-around;z-index:5}
+  .nav a.item{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    color:var(--fill-sub);transition:background-color .3s,color .3s}
+  .nav a.item svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+  .nav a.item.on{color:var(--fill-ink);background:rgba(251,246,236,.14);
+    border:1px solid var(--soft-line)}
+  html[data-mode="dark"] .nav a.item.on{background:rgba(236,229,247,.14);
+    border-color:rgba(236,229,247,.20)}
+  .row{display:flex;align-items:center;gap:12px;padding:19px 16px;border-radius:24px;
+    background:var(--fill);box-shadow:var(--shadow);
+    transition:background-color .45s,box-shadow .45s}
+  .tile{width:52px;height:52px;flex:none;border-radius:16px;background:var(--tile);
+    display:grid;place-items:center;color:var(--tile-ink)}
+  .tile svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round}
+  .row .txt{flex:1;min-width:0}
+  .row .name{font-size:15.5px;font-weight:700;color:var(--fill-ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .meta{font-size:11px;color:var(--fill-sub);margin-top:5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{flex:none;height:38px;padding:0 17px;border-radius:19px;background:transparent;
+    color:var(--fill-ink);border:1px solid var(--soft-line);font-family:inherit;
+    font-size:12.5px;font-weight:600;display:grid;place-items:center}
+  .list{display:flex;flex-direction:column;gap:14px}
+
+  .tabs{display:flex;gap:6px;padding:5px;border-radius:18px;background:var(--chip);margin:4px 0 16px}
+  .tab{flex:1;height:40px;border:0;border-radius:14px;background:transparent;color:var(--sub);
+    font-family:inherit;font-size:13px;font-weight:600;transition:background .3s,color .3s,box-shadow .3s}
+  .tab.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(42,33,24,.10)}
+  html[data-mode="dark"] .tab.on{background:rgba(236,229,247,.14);color:#F4F0FA}
+  .lec{display:flex;align-items:center;gap:12px;padding:15px 15px;border-radius:20px;
+    background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .num{width:38px;height:38px;flex:none;border-radius:13px;display:grid;place-items:center;
+    background:var(--fill);color:var(--fill-ink);font-size:13px;font-weight:700}
+  .lec .t{flex:1;min-width:0}
+  .lec .n{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lec .m{font-size:11px;color:var(--sub);margin-top:4px}
+  .tag{flex:none;font-size:10.5px;font-weight:600;padding:5px 9px;border-radius:9px;
+    background:var(--chip);color:var(--sub)}
+  .tag.new{background:rgba(138,106,79,.16);color:var(--accent)}
+  html[data-mode="dark"] .tag.new{background:rgba(236,229,247,.16);color:#F4F0FA}
+  .file{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:20px;
+    background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+  .file .ico{width:42px;height:42px;flex:none;border-radius:13px;background:var(--chip);
+    display:grid;place-items:center;color:var(--accent)}
+  html[data-mode="dark"] .file .ico{color:#E4DBF3}
+  .file .ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round}
+  .exam{display:flex;align-items:center;gap:12px;padding:19px 16px;border-radius:24px;
+    background:var(--fill);box-shadow:var(--shadow)}
+  .exam .t{flex:1;min-width:0}
+  .exam .n{font-size:15px;font-weight:700;color:var(--fill-ink)}
+  .exam .m{font-size:11px;color:var(--fill-sub);margin-top:5px}
+  .empty{padding:26px 16px;text-align:center;color:var(--sub);font-size:12.5px}
+</style>
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="./subjects.html" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></a>
+    <div><h1 id="ttl">المادة</h1><div class="sub" id="sub">الفصل الأول</div></div>
+    <div class="grow"></div>
+    
+<button class="mbtn" id="modeBtn" type="button" aria-label="المظهر">
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.9 6.9 0 0 0 11.1 11.1z"/></svg>
+</button>
+  </header>
+  <main class="body">
+
+<div class="tabs">
+  <button class="tab on" data-k="lec">المحاضرات</button>
+  <button class="tab" data-k="files">الملفات</button>
+  <button class="tab" data-k="exams">الامتحانات</button>
+</div>
+<div class="list" id="p-lec"></div>
+<div class="list" id="p-files" style="display:none"></div>
+<div class="list" id="p-exams" style="display:none"></div>
+
+  </main>
+  <nav class="nav"><a class="item" href="./index.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M4 10.4 12 4l8 6.4"/><path d="M6 9.6V20h12V9.6"/></svg></a><a class="item" href="./tasks.html" aria-label="المهام"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8.3 12.2l2.6 2.6 4.8-5"/></svg></a><a class="item" href="./schedule.html" aria-label="الجدول"><svg viewBox="0 0 24 24"><rect x="4" y="5.6" width="16" height="14.4" rx="3"/><path d="M4 10h16M8.6 3.6v3.4M15.4 3.6v3.4"/></svg></a><a class="item on" href="./subjects.html" aria-label="المواد"><svg viewBox="0 0 24 24"><path d="M5 5.4c3.2-.9 5.6-.9 7 0 1.4-.9 3.8-.9 7 0v13c-3.2-.9-5.6-.9-7 0-1.4-.9-3.8-.9-7 0z"/><path d="M12 5.6v12.8"/></svg></a></nav>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var m = q.get('mode') === 'dark' ? 'dark' : (localStorage.getItem('sanad.mode') || 'light');
+  document.documentElement.setAttribute('data-mode', m);
+  function paint(){
+    var d = document.documentElement.getAttribute('data-mode') === 'dark';
+    var s = document.querySelector('#modeBtn .sun'), mo = document.querySelector('#modeBtn .moon');
+    if (s) s.style.display = d ? 'none' : 'block';
+    if (mo) mo.style.display = d ? 'block' : 'none';
+  }
+  paint();
+  var b = document.getElementById('modeBtn');
+  if (b) b.addEventListener('click', function(){
+    var d = document.documentElement.getAttribute('data-mode') === 'dark';
+    document.documentElement.setAttribute('data-mode', d ? 'light' : 'dark');
+    try { localStorage.setItem('sanad.mode', d ? 'light' : 'dark'); } catch(e){}
+    paint();
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var DATA = {
+    acc:{name:'المحاسبة', n:12, sub:'الفصل الأول · ١٢ محاضرة',
+      lec:[['مقدمة في المحاسبة وأهدافها','١٢ محاضرة · أمس','new'],
+           ['المعادلة المحاسبية','قبل يومين',''],
+           ['تحليل العمليات','قبل ٣ أيام',''],
+           ['دفتر اليومية','قبل ٥ أيام',''],
+           ['دفتر الأستاذ','قبل أسبوع','']],
+      files:[['ملزمة المحاسبة — الفصل الأول','PDF · ٤٫٢ ميجا'],
+             ['ورقة عمل المعادلة المحاسبية','PDF · ٦٨٠ كيلو'],
+             ['تسجيل المحاضرة ١٢','MP3 · ١٨ ميجا']],
+      exams:[['اختبار المحاضرة ٨','الخميس ٢٦ ديسمبر · ٢٠ دقيقة'],
+             ['الاختبار النصفي','٤ يناير · ٤٥ دقيقة']]},
+    math:{name:'الرياضة', n:10, sub:'الفصل الأول · ١٠ محاضرات',
+      lec:[['المصفوفات والمحددات','قبل يومين','new'],
+           ['النهايات والاتصال','قبل ٤ أيام',''],
+           ['الاشتقاق وقواعده','قبل ٦ أيام','']],
+      files:[['مسائل محلولة — المحددات','PDF · ١٫٨ ميجا']],
+      exams:[['اختبار المحددات','الأحد ٢٨ ديسمبر · ٢٠ دقيقة']]},
+    law:{name:'القانون', n:8, sub:'الفصل الأول · ٨ محاضرات',
+      lec:[['مصادر القاعدة القانونية','أمس','new'],
+           ['تطبيق القانون من حيث المكان','قبل ٣ أيام','']],
+      files:[['مذكرة القانون — الجزء الأول','PDF · ٢٫١ ميجا']],
+      exams:[['اختبار المصادر','الثلاثاء ٣٠ ديسمبر · ٢٠ دقيقة']]},
+    mgmt:{name:'الإدارة', n:9, sub:'الفصل الأول · ٩ محاضرات',
+      lec:[['مدخل إلى علم الإدارة','قبل ٣ أيام','new'],
+           ['وظائف الإدارة','قبل ٥ أيام','']],
+      files:[['سلايدات الإدارة','PDF · ٣٫٤ ميجا']],
+      exams:[['اختبار وظائف الإدارة','الأربعاء ٣١ ديسمبر · ٢٠ دقيقة']]},
+    eco:{name:'الاقتصاد', n:11, sub:'الفصل الأول · ١١ محاضرة',
+      lec:[['المشكلة الاقتصادية','أمس','new'],
+           ['العرض والطلب','قبل يومين','']],
+      files:[['ملزمة الاقتصاد','PDF · ٢٫٩ ميجا']],
+      exams:[['اختبار العرض والطلب','الخميس ١ يناير · ٢٠ دقيقة']]},
+    org:{name:'السلوك التنظيمي', n:7, sub:'الفصل الأول · ٧ محاضرات',
+      lec:[['مدخل للسلوك التنظيمي','قبل ٤ أيام','new'],
+           ['الشخصية والاتجاهات','قبل أسبوع','']],
+      files:[['ملزمة السلوك التنظيمي','PDF · ١٫٦ ميجا']],
+      exams:[['اختبار الشخصية','الأحد ٤ يناير · ٢٠ دقيقة']]},
+    cs:{name:'الحاسب الآلي', n:6, sub:'الفصل الأول · ٦ محاضرات',
+      lec:[['مكونات الحاسب','أمس','new'],
+           ['نظام التشغيل','قبل ٣ أيام','']],
+      files:[['ملزمة الحاسب','PDF · ٢٫٢ ميجا']],
+      exams:[['اختبار مكونات الحاسب','الثلاثاء ٦ يناير · ٢٠ دقيقة']]},
+  };
+  var q = new URLSearchParams(location.search);
+  var id = q.get('id') || 'acc';
+  var d = DATA[id] || DATA.acc;
+  document.getElementById('ttl').textContent = d.name;
+  document.getElementById('sub').textContent = d.sub;
+  document.title = d.name + ' · سند';
+
+  function esc(s){ return String(s).replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); }
+
+  var panels = {
+    lec: d.lec.map(function(l, i){
+      return '<div class="lec"><div class="num">' + (i+1) + '</div><div class="t">' +
+        '<div class="n">' + esc(l[0]) + '</div><div class="m">' + esc(l[1]) + '</div></div>' +
+        (l[2] === 'new' ? '<span class="tag new">جديد</span>' : '<span class="tag">تم</span>') + '</div>';
+    }).join(''),
+    files: d.files.map(function(f){
+      return '<div class="file"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3.5H7.5A1.5 1.5 0 0 0 6 5v14a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V7.5z"/><path d="M14 3.5V7.5H18"/></svg></div>' +
+        '<div class="t"><div class="n">' + esc(f[0]) + '</div><div class="m">' + esc(f[1]) + '</div></div>' +
+        '<span class="tag">تحميل</span></div>';
+    }).join(''),
+    exams: d.exams.map(function(e){
+      return '<a class="exam" href="./exam.html?id=' + id + '"><div class="t"><div class="n">' + esc(e[0]) +
+        '</div><div class="m">' + esc(e[1]) + '</div></div><span class="pill">ابدأ</span></a>';
+    }).join(''),
+  };
+  var lists = {lec:document.getElementById('p-lec'), files:document.getElementById('p-files'),
+               exams:document.getElementById('p-exams')};
+  Object.keys(lists).forEach(function(k){ lists[k].innerHTML = panels[k] || '<div class="empty">مفيش حاجة هنا لسه.</div>'; });
+
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      Object.keys(lists).forEach(function(k){
+        lists[k].style.display = (k === t.dataset.k) ? 'flex' : 'none';
+      });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

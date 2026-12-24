@@ -59,6 +59,10 @@
     background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
     display:flex;align-items:center;justify-content:space-around;
     transition:background-color .45s ease,border-color .45s ease}
+  .nav a.item{text-decoration:none}
+  .nav a.item{text-decoration:none}
+  .nav a.item{text-decoration:none}
+  .nav a.item{text-decoration:none}
   .nav .item{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
   .nav .item svg{width:21px;height:21px}
   .nav .item.on{color:var(--ink);background:rgba(128,110,90,.10);border:1px solid var(--line)}
@@ -71,9 +75,9 @@
 </head>
 <body>
   <div class="top">
-    <button class="back" aria-label="رجوع">
+    <a class="back" href="./index.html" aria-label="رجوع">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>
-    </button>
+    </a>
     <div><h1>المواد</h1><div class="sub">٧ مواد · الفصل الأول</div></div>
     <div class="grow"></div>
     <button class="mbtn" id="modeBtn" aria-label="المظهر">
@@ -84,12 +88,7 @@
 
   <div class="list" id="list"></div>
 
-  <div class="nav">
-    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/></svg></div>
-    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.2" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div>
-    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></div>
-    <div class="item on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg></div>
-  </div>
+  <div class="nav"><a class="item" href="./index.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.4 12 4l8 6.4"/><path d="M6 9.6V20h12V9.6"/></svg></a><a class="item" href="./tasks.html" aria-label="المهام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M8.3 12.2l2.6 2.6 4.8-5"/></svg></a><a class="item" href="./schedule.html" aria-label="الجدول"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.6" width="16" height="14.4" rx="3"/><path d="M4 10h16M8.6 3.6v3.4M15.4 3.6v3.4"/></svg></a><a class="item on" href="./subjects.html" aria-label="المواد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.4c3.2-.9 5.6-.9 7 0 1.4-.9 3.8-.9 7 0v13c-3.2-.9-5.6-.9-7 0-1.4-.9-3.8-.9-7 0z"/><path d="M12 5.6v12.8"/></svg></a></div>
 
 <script>
 const ICO = {
@@ -114,9 +113,17 @@ const list = document.getElementById('list');
 SUBJECTS.forEach(s => {
   const row = document.createElement('div');
   row.className = 'row';
+  row = document.createElement('a');
+  row.className = 'row'; row.href = './subject.html?id=' + s.id;
+  row = document.createElement('a');
+  row.className = 'row'; row.href = './subject.html?id=' + s.id;
+  row = document.createElement('a');
+  row.className = 'row'; row.href = './subject.html?id=' + s.id;
+  row = document.createElement('a');
+  row.className = 'row'; row.href = './subject.html?id=' + s.id;
   row.innerHTML = `<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICO[s.icon]}</svg></div>
     <div class="txt"><div class="name">${s.name}</div><div class="meta">${s.meta}</div></div>
-    <button class="go">دخل</button>`;
+    <span class="go">دخل</span>`;
   list.appendChild(row);
 });
 const q = new URLSearchParams(location.search);

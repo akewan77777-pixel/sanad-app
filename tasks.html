@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المهام · سند</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F8F1E1; --ink:#2A2118; --sub:#6E5C48; --mute:#9A8770;
+    --surface:linear-gradient(158deg,#FFFCF3 0%,#FAF6EB 60%,#F6EFE1 100%);
+    --border:rgba(42,33,24,.09); --line:rgba(80,60,35,.12);
+    --fill:#2A2118; --fill-ink:#FBF6EC; --fill-sub:rgba(251,246,236,.72);
+    --tile:#17120C; --tile-ink:#F3E9D8; --soft-line:rgba(251,246,236,.42);
+    --accent:#8A6A4F; --shadow:0 12px 26px rgba(42,33,24,.16);
+    --chip:rgba(128,110,90,.10); --ok:#2E7D4F; --bad:#A3402F;
+  }
+  html[data-mode="dark"]{
+    --bg:#15141A; --ink:#F4F0FA; --sub:#C3BAD6; --mute:#9E94B6;
+    --surface:rgba(29,28,44,.72);
+    --border:rgba(236,229,247,.10); --line:rgba(236,229,247,.10);
+    --fill:#2E2A4E; --fill-ink:#F4F0FA; --fill-sub:rgba(244,240,250,.70);
+    --tile:#1B1A2B; --tile-ink:#E4DBF3; --soft-line:rgba(244,240,250,.40);
+    --accent:#ECE5F7; --shadow:0 12px 30px rgba(0,0,0,.42);
+    --chip:rgba(236,229,247,.10); --ok:#8FD3A8; --bad:#F0A08C;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Noto Kufi Arabic','Noto Sans Arabic',system-ui,sans-serif}
+  body{min-height:100vh;display:flex;flex-direction:column;
+    transition:background-color .45s ease,color .45s ease}
+  html[data-mode="dark"] body{background:
+    radial-gradient(120% 70% at 50% 0%,#A795BB 0%,#4C4686 34%,#15141A 72%)}
+  html[data-mode="light"] body{background:
+    linear-gradient(180deg,#F8F1E1 0%,#EFE6D5 52%,#DACDBA 100%)}
+  a{color:inherit;text-decoration:none}
+  .top{display:flex;align-items:center;gap:10px;padding:18px 16px 10px}
+  .back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    background:transparent;color:var(--ink);display:grid;place-items:center;flex:none;
+    transition:background-color .45s,border-color .45s,color .45s}
+  .back svg{width:18px;height:18px}
+  h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}
+  .sub{font-size:11.5px;color:var(--sub);margin-top:3px}
+  .grow{flex:1}
+  .mbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+    background:var(--chip);color:var(--ink);display:grid;place-items:center;flex:none;
+    transition:background-color .45s,color .45s,border-color .45s}
+  .mbtn svg{width:18px;height:18px}
+  .body{padding:4px 14px 116px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:24px;
+    box-shadow:var(--shadow);padding:16px;transition:background .45s,border-color .45s}
+  .nav{position:fixed;inset-inline:14px;bottom:14px;height:62px;border-radius:22px;
+    background:var(--fill);box-shadow:var(--shadow);
+    display:flex;align-items:center;justify-content:space-around;z-index:5}
+  .nav a.item{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    color:var(--fill-sub);transition:background-color .3s,color .3s}
+  .nav a.item svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+  .nav a.item.on{color:var(--fill-ink);background:rgba(251,246,236,.14);
+    border:1px solid var(--soft-line)}
+  html[data-mode="dark"] .nav a.item.on{background:rgba(236,229,247,.14);
+    border-color:rgba(236,229,247,.20)}
+  .row{display:flex;align-items:center;gap:12px;padding:19px 16px;border-radius:24px;
+    background:var(--fill);box-shadow:var(--shadow);
+    transition:background-color .45s,box-shadow .45s}
+  .tile{width:52px;height:52px;flex:none;border-radius:16px;background:var(--tile);
+    display:grid;place-items:center;color:var(--tile-ink)}
+  .tile svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round}
+  .row .txt{flex:1;min-width:0}
+  .row .name{font-size:15.5px;font-weight:700;color:var(--fill-ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .meta{font-size:11px;color:var(--fill-sub);margin-top:5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill{flex:none;height:38px;padding:0 17px;border-radius:19px;background:transparent;
+    color:var(--fill-ink);border:1px solid var(--soft-line);font-family:inherit;
+    font-size:12.5px;font-weight:600;display:grid;place-items:center}
+  .list{display:flex;flex-direction:column;gap:14px}
+
+  .chips{display:flex;gap:8px;overflow:auto;padding:2px 0 14px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);
+    background:transparent;color:var(--sub);font-family:inherit;font-size:12px;font-weight:600}
+  .chip.on{background:var(--fill);color:var(--fill-ink);border-color:transparent}
+  .task{display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:20px;
+    background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);
+    transition:opacity .25s}
+  .tick{width:26px;height:26px;flex:none;border-radius:9px;border:1.6px solid var(--line);
+    display:grid;place-items:center;background:transparent;margin-top:1px}
+  .tick svg{width:15px;height:15px;fill:none;stroke:transparent;stroke-width:2.4;
+    stroke-linecap:round;stroke-linejoin:round}
+  .task.on .tick{background:var(--fill);border-color:var(--fill)}
+  .task.on .tick svg{stroke:var(--fill-ink)}
+  .task .t{flex:1;min-width:0}
+  .task .n{font-size:14px;font-weight:700;line-height:1.5}
+  .task .m{font-size:11px;color:var(--sub);margin-top:5px}
+  .task.on .n{text-decoration:line-through;color:var(--sub)}
+  .late{flex:none;font-size:10.5px;font-weight:700;color:var(--bad);
+    background:rgba(163,64,47,.10);padding:5px 9px;border-radius:9px}
+  html[data-mode="dark"] .late{background:rgba(240,160,140,.14)}
+  .add{width:100%;height:48px;margin-bottom:16px;border-radius:16px;border:1px dashed var(--line);
+    background:transparent;color:var(--sub);font-family:inherit;font-size:13px;font-weight:600}
+  .sec{font-size:11.5px;color:var(--mute);font-weight:600;margin:6px 2px 10px}
+
+  .empty{padding:26px 16px;text-align:center;color:var(--sub);font-size:12.5px}
+</style>
+</head>
+<body>
+  <header class="top">
+    
+    <div><h1>المهام</h1><div class="sub" id="sub">المهام المفتوحة</div></div>
+    <div class="grow"></div>
+    
+<button class="mbtn" id="modeBtn" type="button" aria-label="المظهر">
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M20.5 14.6A8.6 8.6 0 1 1 9.4 3.5a6.9 6.9 0 0 0 11.1 11.1z"/></svg>
+</button>
+  </header>
+  <main class="body">
+
+<button class="add" id="add">+ مهمة جديدة</button>
+<div class="chips">
+  <button class="chip on" data-f="all">الكل</button>
+  <button class="chip" data-f="todo">مفتوحة</button>
+  <button class="chip" data-f="late">متأخرة</button>
+  <button class="chip" data-f="done">خلصت</button>
+</div>
+<div class="list" id="list"></div>
+
+  </main>
+  <nav class="nav"><a class="item" href="./index.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M4 10.4 12 4l8 6.4"/><path d="M6 9.6V20h12V9.6"/></svg></a><a class="item on" href="./tasks.html" aria-label="المهام"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M8.3 12.2l2.6 2.6 4.8-5"/></svg></a><a class="item" href="./schedule.html" aria-label="الجدول"><svg viewBox="0 0 24 24"><rect x="4" y="5.6" width="16" height="14.4" rx="3"/><path d="M4 10h16M8.6 3.6v3.4M15.4 3.6v3.4"/></svg></a><a class="item" href="./subjects.html" aria-label="المواد"><svg viewBox="0 0 24 24"><path d="M5 5.4c3.2-.9 5.6-.9 7 0 1.4-.9 3.8-.9 7 0v13c-3.2-.9-5.6-.9-7 0-1.4-.9-3.8-.9-7 0z"/><path d="M12 5.6v12.8"/></svg></a></nav>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var m = q.get('mode') === 'dark' ? 'dark' : (localStorage.getItem('sanad.mode') || 'light');
+  document.documentElement.setAttribute('data-mode', m);
+  function paint(){
+    var d = document.documentElement.getAttribute('data-mode') === 'dark';
+    var s = document.querySelector('#modeBtn .sun'), mo = document.querySelector('#modeBtn .moon');
+    if (s) s.style.display = d ? 'none' : 'block';
+    if (mo) mo.style.display = d ? 'block' : 'none';
+  }
+  paint();
+  var b = document.getElementById('modeBtn');
+  if (b) b.addEventListener('click', function(){
+    var d = document.documentElement.getAttribute('data-mode') === 'dark';
+    document.documentElement.setAttribute('data-mode', d ? 'light' : 'dark');
+    try { localStorage.setItem('sanad.mode', d ? 'light' : 'dark'); } catch(e){}
+    paint();
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var T = [
+    {n:'مراجعة المحاضرة ١٢ — المحاسبة', m:'المحاسبة · النهاردة ٨ م', late:false, done:false},
+    {n:'حل مسائل المحددات', m:'الرياضة · النهاردة ١٠ م', late:false, done:false},
+    {n:'تسليم ورقة العمل', m:'الإدارة · كان المفروض أمس', late:true, done:false},
+    {n:'قراءة فصل مصادر القانون', m:'القانون · كان المفروض قبل يومين', late:true, done:false},
+    {n:'مشاهدة تسجيل العرض والطلب', m:'الاقتصاد · بكرة', late:false, done:false},
+    {n:'تلخيص مكونات الحاسب', m:'الحاسب الآلي · خلصت', late:false, done:true},
+  ];
+  var list = document.getElementById('list');
+  var filter = 'all';
+
+  function render(){
+    var rows = T.map(function(t, i){ return {t:t, i:i}; }).filter(function(x){
+      if (filter === 'todo') return !x.t.done;
+      if (filter === 'late') return x.t.late && !x.t.done;
+      if (filter === 'done') return x.t.done;
+      return true;
+    });
+    if (!rows.length) { list.innerHTML = '<div class="empty">مفيش مهام هنا.</div>'; return; }
+    list.innerHTML = rows.map(function(x){
+      return '<div class="task' + (x.t.done ? ' on' : '') + '" data-i="' + x.i + '">' +
+        '<button class="tick" aria-label="خلصت"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg></button>' +
+        '<div class="t"><div class="n">' + x.t.n + '</div><div class="m">' + x.t.m + '</div></div>' +
+        (x.t.late && !x.t.done ? '<span class="late">متأخرة</span>' : '') + '</div>';
+    }).join('');
+    list.querySelectorAll('.task').forEach(function(el){
+      el.addEventListener('click', function(){
+        var i = +el.dataset.i;
+        T[i].done = !T[i].done;
+        if (T[i].done) T[i].late = false;
+        render();
+        count();
+      });
+    });
+  }
+  function count(){
+    var left = T.filter(function(t){ return !t.done; }).length;
+    var late = T.filter(function(t){ return t.late && !t.done; }).length;
+    document.getElementById('sub').textContent = left + ' مهام مفتوحة' + (late ? ' · ' + late + ' متأخرة' : '');
+  }
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on'); filter = c.dataset.f; render();
+    });
+  });
+  render(); count();
+})();
+</script>
+
+</body>
+</html>
