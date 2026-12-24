@@ -39,6 +39,8 @@
     transition:background-color .45s,color .45s,border-color .45s}
   .mbtn svg{width:18px;height:18px}
   .list{padding:10px 14px 112px;display:flex;flex-direction:column;gap:14px}
+  .row{text-decoration:none;color:inherit}
+  .row:visited,.row .name:visited{color:var(--row-ink)}
   .row{display:flex;align-items:center;gap:12px;padding:19px 16px;border-radius:24px;
     background:var(--card);border:0;box-shadow:var(--shadow);
     transition:background-color .45s ease,box-shadow .45s ease}
@@ -111,16 +113,9 @@ const SUBJECTS = [
 ];
 const list = document.getElementById('list');
 SUBJECTS.forEach(s => {
-  const row = document.createElement('div');
+  const row = document.createElement('a');
   row.className = 'row';
-  row = document.createElement('a');
-  row.className = 'row'; row.href = './subject.html?id=' + s.id;
-  row = document.createElement('a');
-  row.className = 'row'; row.href = './subject.html?id=' + s.id;
-  row = document.createElement('a');
-  row.className = 'row'; row.href = './subject.html?id=' + s.id;
-  row = document.createElement('a');
-  row.className = 'row'; row.href = './subject.html?id=' + s.id;
+  row.href = './subject.html?id=' + s.id;
   row.innerHTML = `<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICO[s.icon]}</svg></div>
     <div class="txt"><div class="name">${s.name}</div><div class="meta">${s.meta}</div></div>
     <span class="go">دخل</span>`;
